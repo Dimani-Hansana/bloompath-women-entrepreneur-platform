@@ -27,6 +27,18 @@ public class CustomerOrder {
     @Column(nullable = false)
     private String productName;
 
+    private Integer rating; // 1 to 5
+
+    @Column(length = 1000)
+    private String customerFeedback;
+
+    private LocalDateTime feedbackDate;
+
+    @Column(length = 1000)
+    private String ownerReply;
+
+    private LocalDateTime ownerReplyDate;
+
     private int quantity;
     private double unitPrice;
     private double deliveryFee;
@@ -76,4 +88,19 @@ public class CustomerOrder {
 
     public String getPaymentMethod() { return paymentMethod; }
     public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+
+    public Integer getRating() { return rating; }
+    public void setRating(Integer rating) { this.rating = rating; }
+
+    public String getCustomerFeedback() { return customerFeedback; }
+    public void setCustomerFeedback(String customerFeedback) { this.customerFeedback = customerFeedback; }
+
+    public LocalDateTime getFeedbackDate() { return feedbackDate; }
+    public void setFeedbackDate(LocalDateTime feedbackDate) { this.feedbackDate = feedbackDate; }
+
+    public String getOwnerReply() { return ownerReply; }
+    public void setOwnerReply(String ownerReply) { this.ownerReply = ownerReply; }
+
+    public LocalDateTime getOwnerReplyDate() { return ownerReplyDate; }
+    public void setOwnerReplyDate(LocalDateTime ownerReplyDate) { this.ownerReplyDate = ownerReplyDate; }
 }
