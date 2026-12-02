@@ -1,31 +1,69 @@
-# Compiled class file
-*.class
+// Store Stock & Delivery Fee
+        stockStatusLabel: "Stock Status",
+        inStock: "In Stock",
+        outOfStock: "Out of Stock",
+        availableInStockHint: "Available in stock (customers can order)",
+        orderingPausedHint: "Out of Stock (Ordering Paused)",
+        deliveryFeeLabel: "Delivery Fee (LKR)",
+        freePickup: "Free / Pickup",
+        itemsSubtotal: "Items Subtotal",
+        estimatedTotal: "Estimated Total",
+        selectToOrder: "Select to Order",
+        removeOrder: "Remove Order",
+        registerToOrder: "Register to Order",
 
-# Log file
-*.log
+        // Customer Profile, Notifications & Orders
+        customerProfileTitle: "Customer Profile",
+        customerProfileSub: "Manage your personal details, order updates, and placed orders.",
+        editProfileBtn: "Edit Profile",
+        cancelEditBtn: "Cancel Edit",
+        saveProfileBtn: "Save Profile",
+        fullNameLabel: "Full Name",
+        phoneWhatsAppLabel: "Phone / WhatsApp",
+        deliveryAddressLabel: "Delivery Address",
+        orderNotificationsTitle: "Order Notifications",
+        markAllReadBtn: "Mark all as read",
+        noNotificationsMsg:
+            "No order updates yet. You will be notified when a store owner updates your order status.",
+        placedOrdersTitle: "Placed Orders",
+        noPlacedOrdersMsg:
+            "You have not placed any orders yet. Select an in-stock product in any store to place an order.",
 
-# BlueJ files
-*.ctxt
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
 
-target/
-node_modules/
-.idea/
-.vscode/
-*.log
-.env
+
+
+            // Store Stock & Delivery Fee
+        stockStatusLabel: "තොග තත්ත්වය",
+        inStock: "තොග ඇත",
+        outOfStock: "තොග අවසන්",
+        availableInStockHint: "තොග ඇත (පාරිභෝගිකයින්ට ඇණවුම් කළ හැක)",
+        orderingPausedHint: "තොග අවසන් (ඇණවුම් තාවකාලිකව නවතා ඇත)",
+        deliveryFeeLabel: "බෙදාහැරීමේ ගාස්තුව (LKR)",
+        freePickup: "නොමිලේ / පැමිණ ලබාගැනීම",
+        itemsSubtotal: "භාණ්ඩවල එකතුව",
+        estimatedTotal: "ඇස්තමේන්තුගත මුළු මුදල",
+        selectToOrder: "ඇණවුම් කිරීමට තෝරන්න",
+        removeOrder: "ඇණවුම ඉවත් කරන්න",
+        registerToOrder: "ඇණවුම් කිරීමට ලියාපදිංචි වන්න",
+
+        // Customer Profile, Notifications & Orders
+        customerProfileTitle: "පාරිභෝගික ගිණුම (Profile)",
+        customerProfileSub: "ඔබේ පෞද්ගලික තොරතුරු, ඇණවුම් දැනුම්දීම් සහ ලබා දුන් ඇණවුම් බලන්න.",
+        editProfileBtn: "තොරතුරු සංස්කරණය කරන්න",
+        cancelEditBtn: "අවලංගු කරන්න",
+        saveProfileBtn: "තොරතුරු සුරකින්න",
+        fullNameLabel: "සම්පූර්ණ නම",
+        phoneWhatsAppLabel: "දුරකථන / WhatsApp අංකය",
+        deliveryAddressLabel: "බෙදාහැරීමේ ලිපිනය",
+        orderNotificationsTitle: "ඇණවුම් දැනුම්දීම්",
+        markAllReadBtn: "සියල්ල කියවූ ලෙස සලකුණු කරන්න",
+        noNotificationsMsg:
+            "තවම ඇණවුම් දැනුම්දීම් නැත. වෙළඳසැල් හිමිකරු ඔබේ ඇණවුම යාවත්කාලීන කළ විට මෙහි දිස්වනු ඇත.",
+        placedOrdersTitle: "ලබා දුන් ඇණවුම්",
+        noPlacedOrdersMsg:
+            "ඔබ තවම ඇණවුම් ලබා දී නැත. ඇණවුම් කිරීමට ඕනෑම වෙළඳසැලකින් තොග ඇති භාණ්ඩයක් තෝරන්න.",
+    },
+/backend/target
