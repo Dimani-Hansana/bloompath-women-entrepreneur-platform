@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { TRANSLATIONS } from "./translations";
 import "./App.css";
+import { jsPDF } from "jspdf";
 
 const API_URL = "http://localhost:8080/api/users";
 const PRICING_API = "http://localhost:8080/api/pricing";
@@ -195,49 +196,123 @@ function BusinessGuidelineSection({ lang = "en" }) {
 
     const currentSection = guideSections.find((s) => s.id === activeTab) || guideSections[0];
 
-    const handleDownloadGuide = () => {
-        const lines = [
-            "====================================================================",
-            "BLOOMPATH — WOMEN-LED BUSINESS GROWTH & STARTUP GUIDELINE",
-            "====================================================================",
-            `Generated Date: ${new Date().toLocaleDateString()}`,
-            "",
-            ...guideSections.flatMap((sec) => [
-                "--------------------------------------------------------------------",
-                sec.title.toUpperCase(),
-                sec.summary,
-                "--------------------------------------------------------------------",
-                ...sec.points.map((pt, i) => `  ${i + 1}. ${pt}`),
-                "",
-            ]),
-            "====================================================================",
-            "PROFITABLE WOMEN-LED BUSINESS IDEAS",
-            "====================================================================",
-            ...businessIdeas.map((item, idx) => `${idx + 1}. [${item.category}] ${item.idea}\n   - Estimated Capital: ${item.capital} | Expected Profit Margin: ${item.margin}`),
-            "",
-            "====================================================================",
-            "QUICK PROFIT FORMULA: Selling Price = Total Unit Cost / (1 - Desired Profit Margin %)",
-            "Always add your Store Delivery Fee separately so product profit stays protected!",
-            "====================================================================",
-        ];
-        const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "BloomPath_Business_Growth_Guideline.txt";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        setDownloadedMsg(isSi ? "Business Guideline ගොනුව (BloomPath_Business_Growth_Guideline.txt) බාගත විය!" : "Downloaded BloomPath_Business_Growth_Guideline.txt successfully!");
-        setTimeout(() => setDownloadedMsg(""), 4000);
-    };
+    const handleDownloadPdf = () => {
+        const doc = new jsPDF({ unit: "pt", format: "a4" });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 44;
+        const maxWidth = pageWidth - marginX * 2;
+        let y = 52;
 
-    const handlePrintPdfGuide = () => {
-        const win = window.open("", "_blank", "width=850,height=700");
-        if (!win) { handleDownloadGuide(); return; }
-        win.document.write(`<html><head><title>BloomPath Business Growth Guideline</title><style>body{font-family:Arial,sans-serif;color:#14211b;padding:32px;line-height:1.6}h1{color:#1b4332;border-bottom:2px solid #1b4332;padding-bottom:8px}h2{color:#1b4332;margin-top:22px}.card{border:1px solid #d5e2db;border-radius:8px;padding:14px;margin-bottom:14px;background:#f8fbf9}ul{margin:8px 0 0 18px}li{margin-bottom:6px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #d5e2db;padding:10px;text-align:left;font-size:13px}th{background:#1b4332;color:#fff}</style></head><body><h1>BloomPath — Complete Business Growth & Startup Guideline</h1><p>A practical roadmap for starting, pricing profitably, sustaining, and scaling a women-led business.</p>${guideSections.map((s) => `<div class="card"><h2>${s.icon} ${s.title}</h2><p><em>${s.summary}</em></p><ul>${s.points.map((p) => `<li>${p}</li>`).join("")}</ul></div>`).join("")}<h2>💡 Profitable Business Ideas</h2><table><thead><tr><th>Category</th><th>Business Idea</th><th>Capital</th><th>Target Margin</th></tr></thead><tbody>${businessIdeas.map((b) => `<tr><td><strong>${b.category}</strong></td><td>${b.idea}</td><td>${b.capital}</td><td>${b.margin}</td></tr>`).join("")}</tbody></table><script>window.onload=function(){window.print();};</script></body></html>`);
-        win.document.close();
+        const ensureSpace = (neededHeight = 24) => {
+            if (y + neededHeight > pageHeight - 48) {
+                doc.addPage();
+                y = 52;
+            }
+        };
+
+        const addWrappedText = (text, fontSize = 10.5, style = "normal", color = [20, 33, 27], lineHeight = 15, indent = 0) => {
+            doc.setFont("helvetica", style);
+            doc.setFontSize(fontSize);
+            doc.setTextColor(color[0], color[1], color[2]);
+            const lines = doc.splitTextToSize(String(text || ""), maxWidth - indent);
+            lines.forEach((line) => {
+                ensureSpace(lineHeight + 4);
+                doc.text(line, marginX + indent, y);
+                y += lineHeight;
+            });
+        };
+
+        // Header banner
+        doc.setFillColor(27, 67, 50);
+        doc.rect(0, 0, pageWidth, 84, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.setTextColor(255, 255, 255);
+        doc.text("BloomPath - Business Growth & Startup Guideline", marginX, 38);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10.5);
+        doc.setTextColor(216, 243, 220);
+        doc.text("Practical roadmap for starting, pricing profitably, sustaining, and scaling a business", marginX, 60);
+
+        y = 112;
+
+        // English guide sections so PDF characters render cleanly
+        const pdfSections = [
+            {
+                title: "1. Starting Your Business",
+                summary: "Step-by-step foundation to launch a sustainable business with low initial capital.",
+                points: [
+                    "Validate Market Demand: Choose a product or service that solves a real need for local or online buyers.",
+                    "Start Lean (Small Batch): Avoid heavy upfront inventory; launch with a small batch and test customer feedback.",
+                    "Build Brand Identity: Pick a memorable store name, clear product photos, and set up your BloomPath Online Storefront.",
+                    "Separate Personal & Business Money: Keep a dedicated bank account or ledger from Day 1.",
+                ],
+            },
+            {
+                title: "2. Making Consistent Profit",
+                summary: "How to price products accurately so every hidden cost is covered and margins stay healthy.",
+                points: [
+                    "Calculate True Unit Cost: Include raw materials, packaging, your own labor time, and utilities/overhead.",
+                    "Use the Smart Pricing Calculator: Apply a healthy 25%-40% profit margin before setting your selling price.",
+                    "Keep Delivery Fees Separate: Never absorb courier costs out of product profit; set a clear Store Delivery Fee.",
+                    "Create Value Bundles: Offer 2-in-1 or 3-in-1 gift sets to increase average order value.",
+                ],
+            },
+            {
+                title: "3. Sustaining & Staying Consistent",
+                summary: "Habits and systems that build customer trust and keep cash flow steady month after month.",
+                points: [
+                    "Maintain Consistent Quality: Deliver the exact same quality on the 100th order as on the 1st order.",
+                    "Fast Order Confirmation: Confirm incoming orders promptly in Order Management so buyers receive their receipt.",
+                    "Build a Cash Buffer: Reinvest or save 15%-20% of monthly net profit for bulk material purchases and emergencies.",
+                    "Collect Repeat Customer Feedback: Follow up after delivery to build loyalty and improve packaging or finish.",
+                ],
+            },
+            {
+                title: "4. Scaling & Growing Your Business",
+                summary: "Actionable strategies to expand your reach, streamline operations, and grow revenue.",
+                points: [
+                    "Track Financial Reports: Identify your top-selling, highest-margin items and focus production on winners.",
+                    "Share Your Storefront Link: Promote your BloomPath store link on WhatsApp Status, Instagram Reels, and Facebook.",
+                    "Launch Seasonal Gift Editions: Introduce curated packs for festive seasons, weddings, and corporate gifting.",
+                    "Switch to Wholesale Sourcing: Buy packaging and raw materials in bulk to cut unit costs by 15%-25%.",
+                ],
+            },
+        ];
+
+        pdfSections.forEach((sec) => {
+            ensureSpace(44);
+            addWrappedText(sec.title, 13, "bold", [27, 67, 50], 18);
+            addWrappedText(sec.summary, 10, "italic", [92, 104, 98], 14);
+            y += 4;
+            sec.points.forEach((pt, idx) => {
+                addWrappedText(`${idx + 1}. ${pt}`, 10, "normal", [20, 33, 27], 14.5, 10);
+            });
+            y += 12;
+        });
+
+        ensureSpace(40);
+        addWrappedText("Profitable Business Ideas to Start", 13, "bold", [27, 67, 50], 18);
+        y += 4;
+
+        businessIdeas.forEach((item, idx) => {
+            const cleanIdea = String(item.idea || "").replace(/[^\x20-\x7E]/g, " ");
+            const cleanCategory = String(item.category || "").replace(/[^\x20-\x7E]/g, " ");
+            const cleanCapital = String(item.capital || "").replace(/[^\x20-\x7E]/g, " ");
+            ensureSpace(36);
+            addWrappedText(`${idx + 1}. ${cleanCategory} - ${cleanIdea}`, 10, "bold", [20, 33, 27], 14.5, 6);
+            addWrappedText(`Capital: ${cleanCapital}  |  Target Margin: ${item.margin}`, 9.5, "normal", [77, 94, 85], 14, 16);
+            y += 6;
+        });
+
+        doc.save("BloomPath_Business_Growth_Guideline.pdf");
+        setDownloadedMsg(
+            isSi
+                ? "BloomPath_Business_Growth_Guideline.pdf කෙලින්ම download විය!"
+                : "Downloaded BloomPath_Business_Growth_Guideline.pdf directly!"
+        );
+        setTimeout(() => setDownloadedMsg(""), 4000);
     };
 
     return (
@@ -254,11 +329,8 @@ function BusinessGuidelineSection({ lang = "en" }) {
                         </p>
                     </div>
                     <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                        <button type="button" className="btn-sm" style={{ width: "auto", padding: "8px 14px" }} onClick={handleDownloadGuide}>
-                            ⬇️ {isSi ? "Guideline Download (.TXT)" : "Download Guide (.TXT)"}
-                        </button>
-                        <button type="button" className="btn-outline" style={{ width: "auto", padding: "8px 14px" }} onClick={handlePrintPdfGuide}>
-                            🖨️ {isSi ? "Save as PDF / Print" : "Save as PDF / Print"}
+                        <button type="button" className="btn-sm" style={{ width: "auto", padding: "8px 16px" }} onClick={handleDownloadPdf}>
+                            ⬇️ {isSi ? "Download PDF" : "Download PDF"}
                         </button>
                     </div>
                 </div>
