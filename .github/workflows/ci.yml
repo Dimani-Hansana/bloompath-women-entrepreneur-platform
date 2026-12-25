@@ -18,7 +18,7 @@ jobs:
           cache: maven
       - name: Run backend tests
         working-directory: backend
-        run: ./mvnw -B test
+        run: mvn -B test
         env:
           SPRING_DATASOURCE_URL: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
           SPRING_DATASOURCE_USERNAME: sa
