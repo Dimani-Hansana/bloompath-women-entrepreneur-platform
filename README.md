@@ -4,7 +4,7 @@ A bilingual (English & Sinhala) full-stack platform for women-led small business
 
 ## Core Features
 - **Smart Pricing Calculator:** Computes unit cost, break-even targets, and recommended selling prices before listing products.
-- **Online Storefront:** Publishes priced products with stock toggles and 10-digit customer phone validation.
+- **Online Storefront:** Publishes priced products with stock toggles.
 - **Order Lifecycle & Receipts:** Tracks `PENDING` → `CONFIRMED` → `DELIVERED` (or `CANCELLED`), locks finalized states, generates receipts, and supports owner replies to post-delivery feedback.
 - **Financial Reports:** Summarizes realized revenue and net profit strictly from `DELIVERED` orders (separating courier fees from product margins) with CSV export.
 - **Bilingual Playbook & PDF Export:** Provides English/Sinhala business guidance with direct `jsPDF` download.
